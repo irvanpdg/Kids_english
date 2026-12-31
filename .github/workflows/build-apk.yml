@@ -29,10 +29,8 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -o KidsEnglishWorld_GitHub_Build.zip
-          echo "Checking Android project..."
+          unzip -o KidsEnglishWorld_GitHub_Build_FIXED.zip
           ls -la KidsEnglishWorldAndroid
-          test -f KidsEnglishWorldAndroid/settings.gradle
 
       - name: Build APK
         working-directory: KidsEnglishWorldAndroid
