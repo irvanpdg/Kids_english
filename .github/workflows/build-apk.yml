@@ -4,32 +4,44 @@ name: Build Kids English World APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o KidsEnglishWorld_GitHub_Build.zip
+        run: |
+          unzip -o KidsEnglishWorld_GitHub_Build.zip
+          echo "Checking Android project..."
+          ls -la KidsEnglishWorldAndroid
+          test -f KidsEnglishWorldAndroid/settings.gradle
 
       - name: Build APK
-        working-directory: KidsEnglishWorldAndroid/KidsEnglishWorldAndroid
+        working-directory: KidsEnglishWorldAndroid
         run: gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: KidsEnglishWorld-APK
-          path: KidsEnglishWorldAndroid/KidsEnglishWorldAndroid/app/build/outputs/apk/debug/app-debug.apk
+          path: KidsEnglishWorldAndroid/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
