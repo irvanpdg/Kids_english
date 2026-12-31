@@ -22,13 +22,14 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip KidsEnglishWorld_GitHub_Build.zip
+        run: unzip -o KidsEnglishWorld_GitHub_Build.zip
 
       - name: Build APK
-        working-directory: KidsEnglishWorldAndroid
+        working-directory: KidsEnglishWorldAndroid/KidsEnglishWorldAndroid
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: KidsEnglishWorld-APK
-          path: KidsEnglishWorldAndroid/app/build/outputs/apk/debug/app-debug.apk
+          path: KidsEnglishWorldAndroid/KidsEnglishWorldAndroid/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
